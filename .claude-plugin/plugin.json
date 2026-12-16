@@ -1,6 +1,6 @@
 {
   "name": "python-skills",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Python skills for scientific work - polars, pytest, Bayesian inference with Stan (stanli), leakage-safe machine learning, and uv/pixi environments with Make as language-neutral glue",
   "author": {
     "name": "ab604"
