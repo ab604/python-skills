@@ -31,6 +31,22 @@ Skills, commands, agents and rules for scientific Python.
 The commands, agents and contexts are extras for Claude Code; other
 agents use the skills alone (see [Installation](#installation)).
 
+## The Python Stack
+
+| Concern | Tool |
+|---------|------|
+| Interpreter | Python 3.13, pinned per project |
+| Environments | uv; pixi for mixed-language projects |
+| Lint and format | ruff |
+| Dataframes | polars (pandas only where a library requires it) |
+| SQL on files | DuckDB |
+| Plots | seaborn |
+| Tables | great_tables |
+| Tests | pytest |
+| Bayesian models | Stan via stanli, with ArviZ |
+| Machine learning | scikit-learn, XGBoost, LightGBM |
+| Pipelines | GNU Make |
+
 ## Skills
 
 | Skill | Description |
