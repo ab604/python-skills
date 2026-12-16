@@ -4,14 +4,14 @@
     "name": "ab604"
   },
   "metadata": {
-    "description": "Python skills, commands, agents and hooks for scientific work"
+    "description": "Python skills, commands and agents for scientific work"
   },
   "plugins": [
     {
       "name": "python-skills",
       "source": "./",
       "description": "Python skills for polars, pytest, Stan via stanli, leakage-safe ML, and uv/pixi environments",
-      "version": "0.1.1",
+      "version": "0.2.0",
       "author": {
         "name": "ab604"
       },

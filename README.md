@@ -24,7 +24,7 @@ either needing to know how the other works.
 
 ---
 
-*Version 0.1.1 | Last updated: 2026-12-16*
+*Version 0.2.0 | Last updated: 2026-12-16*
 
 Skills, commands, agents and rules for scientific Python.
 
@@ -92,11 +92,18 @@ data/processed/fit.parquet: R/01_fit.R data/raw/input.parquet
 | **security** | Secrets, data protection, SQL parameters, untrusted pickles |
 | **git-workflow** | Commit format, which lockfiles to commit, ignores |
 
-## Hooks and Contexts
+## Hooks
 
-The hooks and contexts are the same as in r-skills: compaction suggestions,
-session state, a warning before `git push`, and `dev` / `research` / `review`
-launch modes. See the r-skills README for details and how to disable them.
+This plugin ships **no hooks**. The general hooks (git push warning,
+compaction suggestions, session state) come from
+[r-skills](https://github.com/ab604/claude-code-r-skills), so they run once per
+session however many companion plugins are installed. Install r-skills too if
+you want them.
+
+## Contexts
+
+`dev`, `research` and `review` launch modes, used as in r-skills: see its
+README for the shell aliases.
 
 ## Installation
 
@@ -135,17 +142,12 @@ python-skills/
 ├── .claude/
 │   ├── CLAUDE.md
 │   ├── settings.json
-│   ├── hooks/
-│   │   ├── state.json
-│   │   └── scripts/
 │   └── skills/
 │       ├── project-environments/
 │       ├── python-patterns/
 │       ├── python-testing/
 │       ├── python-bayes/
 │       └── python-machine-learning/
-├── hooks/
-│   └── hooks.json
 ├── commands/
 ├── agents/
 ├── rules/
@@ -157,7 +159,6 @@ python-skills/
 - Python 3.13 (pinned per project)
 - uv; pixi for mixed-language projects
 - GNU Make
-- Node.js, for the hooks
 
 ## Acknowledgments
 
