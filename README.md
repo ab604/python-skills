@@ -28,7 +28,7 @@ either needing to know how the other works.
 
 Skills, commands, agents and rules for scientific Python.
 
-The commands, agents, hooks and contexts are extras for Claude Code; other
+The commands, agents and contexts are extras for Claude Code; other
 agents use the skills alone (see [Installation](#installation)).
 
 ## Skills
@@ -126,7 +126,7 @@ cp -r python-skills/.claude/skills/* /path/to/project/.agents/skills/
 ```
 
 Each agent's documentation lists its user-level skills folder. The commands,
-agents, hooks and contexts are Claude Code features and are not used by other
+agents and contexts are Claude Code features and are not used by other
 agents; the rules can be copied into another agent's instructions file
 (for example `AGENTS.md`).
 
