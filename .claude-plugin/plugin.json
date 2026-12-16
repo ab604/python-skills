@@ -1,0 +1,31 @@
+{
+  "name": "python-skills",
+  "version": "0.1.0",
+  "description": "Python skills for scientific work - polars, pytest, Bayesian inference with Stan (stanli), leakage-safe machine learning, and uv/pixi environments with Make as language-neutral glue",
+  "author": {
+    "name": "ab604"
+  },
+  "homepage": "https://github.com/ab604/python-skills",
+  "repository": "https://github.com/ab604/python-skills",
+  "license": "MIT",
+  "keywords": [
+    "python",
+    "polars",
+    "pytest",
+    "uv",
+    "pixi",
+    "make",
+    "stan",
+    "stanli",
+    "bayesian",
+    "machine-learning",
+    "testing",
+    "tdd"
+  ],
+  "skills": ["./.claude/skills/", "./commands/"],
+  "agents": [
+    "./agents/planner.md",
+    "./agents/code-reviewer.md",
+    "./agents/tdd-guide.md"
+  ]
+}
