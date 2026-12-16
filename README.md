@@ -162,7 +162,7 @@ python-skills/
 ## Acknowledgments
 
 - [**Affaan Mustafa's Everything Claude Code**](https://github.com/affaan-m/everything-claude-code): framework structure, rules, commands and agents
-- `python-patterns` and `python-testing` started in [claude-code-bioskills](https://github.com/ab604/claude-code-bioskills)
+- `python-patterns` and `python-testing` started in [claude-code-bioskills](https://codeberg.org/ab604/claude-code-bioskills)
 - [**stanli**](https://github.com/seantalts/stanli) by Sean Talts: Stan without a C++ toolchain, in both R and Python
 
 ## License
