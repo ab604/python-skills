@@ -29,7 +29,7 @@ Idiomatic Python for reproducible scientific analysis. For testing, see
 | Tables | **great_tables** | manual HTML, tabulate, `df.to_html()` |
 | Tests | **pytest** | unittest, nose |
 | Arrays / numerics | numpy, scipy | — |
-| Arrow interop | **pyarrow** (required by seaborn, see below) | — |
+| Arrow interop | **pyarrow** (needed by `to_pandas()` for seaborn, see below) | — |
 | SQL on files | **DuckDB** | sqlite for analytics, pandas.read_sql |
 | Bayesian models | **stanli** (Stan) | see [python-bayes](../python-bayes/SKILL.md) |
 
@@ -276,22 +276,21 @@ Note that pandas will be installed regardless — seaborn depends on it. The rul
 is not "pandas must be absent from the lock file", which is unachievable; it is
 "no pandas in code you write".
 
-seaborn accepts polars frames directly, so no conversion is needed for
-plotting — but **install `pyarrow>=14`**. Without it seaborn falls back to the
-deprecated pandas interchange protocol and emits a `UserWarning` on every plot,
-which under the recommended `filterwarnings = ["error"]` turns every plotting
-test into a failure.
+**Convert for seaborn: `data=df.to_pandas()`.** polars 2.0 removed the
+interchange protocol that seaborn 0.13 relied on, so passing a polars frame now
+raises a `TypeError`. Convert in the plotting call and nowhere earlier.
+`to_pandas()` needs `pyarrow`.
 
 ## Plotting with seaborn
 
 Use the objects interface (`seaborn.objects`) for new work; it composes like
-ggplot2 and works directly from polars via the dataframe interchange protocol.
+ggplot2. Pass it `df.to_pandas()` (see above).
 
 ```python
 import seaborn.objects as so
 
 (
-    so.Plot(df, x="retention_time", y="deuteration", color="state")
+    so.Plot(df.to_pandas(), x="retention_time", y="deuteration", color="state")
     .add(so.Line(), so.Agg())
     .add(so.Band(), so.Est(errorbar="ci"))
     .facet(col="peptide", wrap=4)
@@ -305,7 +304,7 @@ matplotlib's global current-figure state:
 
 ```python
 fig, ax = plt.subplots(figsize=(6, 4))
-sns.scatterplot(data=df, x="observed", y="predicted", ax=ax)
+sns.scatterplot(data=df.to_pandas(), x="observed", y="predicted", ax=ax)
 ax.set(xlabel="Observed", ylabel="Predicted")
 fig.savefig("results/figures/calibration.png", dpi=300, bbox_inches="tight")
 plt.close(fig)
@@ -341,12 +340,12 @@ from great_tables import GT, md, style, loc
         locations=loc.body(rows=pl.col("q_value") <= 0.01),
     )
     .cols_label(mean="Mean (%)", sd="SD (%)", n="n")
-    .save("results/tables/uptake.png")
+    .as_raw_html()
 )
 ```
 
-`.save()` writes PNG or PDF; `.as_raw_html()` gives HTML for embedding in a
-Quarto document.
+`.as_raw_html()` gives HTML for a file or a Quarto document. `.save("x.png")`
+writes PNG or PDF, but needs `uv add selenium` and a browser installed.
 
 ## Error Handling
 
@@ -563,7 +562,7 @@ dependencies = [
     "polars>=2.0",
     "seaborn>=0.13",
     "great-tables>=1.0",
-    "pyarrow>=14",          # seaborn's fast path for polars frames
+    "pyarrow>=14",          # polars to_pandas(), used for seaborn
     "numpy>=2.0",
 ]
 
