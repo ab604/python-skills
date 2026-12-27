@@ -220,7 +220,10 @@ from polars.testing import assert_frame_equal, assert_series_equal
 
 def test_aggregation(psms: pl.DataFrame) -> None:
     result = summarise(psms)
-    expected = pl.DataFrame({"run": ["r1"], "n": [2], "median_q": [0.0045]})
+    expected = pl.DataFrame(
+        {"run": ["r1"], "n": [2], "median_q": [0.0045]},
+        schema_overrides={"n": pl.UInt32},  # pl.len() gives UInt32, not Int64
+    )
     assert_frame_equal(result, expected, check_row_order=False)
 ```
 
@@ -389,7 +392,11 @@ markers = [
     "slow: long-running; deselect with -m 'not slow'",
     "requires_data: needs data/raw present",
 ]
-filterwarnings = ["error"]
+filterwarnings = [
+    "error",
+    # raised inside seaborn 0.13 with pandas 3, not by your code
+    "ignore:The copy keyword is deprecated:DeprecationWarning",
+]
 
 [tool.coverage.run]
 source = ["src"]
@@ -414,7 +421,7 @@ uv run pytest tests/test_io.py::test_reads_mzml # one test
 uv run pytest -k "polars and not slow"          # by name expression
 uv run pytest -x --pdb                          # stop and debug at first failure
 uv run pytest --lf                              # last-failed only
-uv run pytest -n auto                           # parallel (pytest-xdist)
+uv run pytest -n auto                           # parallel (uv add --dev pytest-xdist)
 uv run pytest --cov=src --cov-report=term-missing
 uv run pytest --cov=src --cov-report=html       # then open htmlcov/index.html
 ```
