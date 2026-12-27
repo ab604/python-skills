@@ -24,7 +24,7 @@ either needing to know how the other works.
 
 ---
 
-*Version 0.2.1 | Last updated: 2026-12-27*
+*Version 0.2.2 | Last updated: 2026-12-27*
 
 Skills, commands, agents and rules for scientific Python.
 

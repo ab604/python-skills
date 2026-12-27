@@ -176,10 +176,15 @@ summarising; never transform the summary.
 
 ## Limits of stanli to Know
 
-From its documentation: optimisation and Laplace always include the Jacobian;
-Pathfinder is single-path; standalone generated quantities over an earlier fit
-are not available. Approximations (ADVI, Pathfinder, Laplace) are not checked
-against the posterior: compare with `sample()` before relying on one.
+`optimize()` returns the penalised MLE by default, as CmdStan does
+(`jacobian=False`). Before stanli 0.36.0 it always included the Jacobian, which
+changes the estimate of any constrained parameter, such as `sigma`. `laplace()`
+defaults to `jacobian=True`.
+
+From its documentation: Pathfinder is single-path; standalone generated
+quantities over an earlier fit are not available. Approximations (ADVI,
+Pathfinder, Laplace) are not checked against the posterior: compare with
+`sample()` before relying on one.
 
 ## Anti-Patterns
 
