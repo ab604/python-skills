@@ -181,9 +181,10 @@ summarising; never transform the summary.
 changes the estimate of any constrained parameter, such as `sigma`. `laplace()`
 defaults to `jacobian=True`.
 
-From its documentation: Pathfinder is single-path; standalone generated quantities over an earlier fit
-are not available. Approximations (ADVI, Pathfinder, Laplace) are not checked
-against the posterior: compare with `sample()` before relying on one.
+From its documentation: Pathfinder is single-path; standalone generated
+quantities over an earlier fit are not available. Approximations (ADVI,
+Pathfinder, Laplace) are not checked against the posterior: compare with
+`sample()` before relying on one.
 
 ## Anti-Patterns
 
