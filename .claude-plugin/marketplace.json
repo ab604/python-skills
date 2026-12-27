@@ -11,7 +11,7 @@
       "name": "python-skills",
       "source": "./",
       "description": "Python skills for polars, pytest, Stan via stanli, leakage-safe ML, and uv/pixi environments",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "author": {
         "name": "ab604"
       },
